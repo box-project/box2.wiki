@@ -223,6 +223,51 @@ or this
 > Note that if you already have a replacement set with the same name as the value provided to `git-version`, that value will take precedence over the one retrieved by Box.
 
 ### <a name="main"></a>main
+
+The `main` setting is the file path to your main script.  If you are creating a PHAR as a library, the script may simply be an autoloader.  If you are creating an application, this would be the equivalent of your `main()` function in C.
+
+**box.json**
+
+```json
+{
+    "alias": "hello.phar",
+    "files": "Say.php",
+    "main": "main.php",
+    "output": "hello.phar"
+}
+```
+
+**Say.php**
+
+```php
+<?php
+
+    class Say
+    {
+        public static function hello()
+        {
+            echo "Hello, world!\n";
+        }
+    }
+```
+
+**main.php**
+
+```php
+<?php
+
+    require 'phar://hello.phar/Say.php';
+
+    Say::hello();
+```
+
+**Console**
+
+    $ php box.phar create
+    $ php hello.phar
+    Hello, world!
+
+
 ### <a name="output"></a>output
 ### <a name="replacements"></a>replacements
 ### <a name="stub"></a>stub
