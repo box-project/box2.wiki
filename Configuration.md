@@ -4,6 +4,8 @@ To configure Box for your PHP ARchive (PHAR), you will need to create a `box.jso
 
 > When specifying the file to use for configuration, you can name it whatever you want.
 
+# Table of Contents
+
 - [box.json](#example)
     - [algorithm](#algorithm)
     - [alias](#alias)
