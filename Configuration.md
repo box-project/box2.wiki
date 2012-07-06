@@ -269,7 +269,60 @@ The `main` setting is the file path to your main script.  If you are creating a 
 
 
 ### <a name="output"></a>output
+
+The `output` setting is the name of or path to the output file.  If the file already exists, it will be deleted before a new one is generated.  The file path is not absolute, it is relative to the location of the configuration file.
+
 ### <a name="replacements"></a>replacements
+
+The `replacements` setting is a list of search and replace tag names and values.  The object key is the name of the tag to find, and the key's value is the value to replace it with.  All keys are wrapped with `@` before performing the search for the tag.
+
+**box.json**
+
+```json
+{
+    "replacements": {
+        "author": "Test Author",
+        "name": "world",
+    }
+}
+```
+
+**Say.php**
+
+```php
+<?php
+
+    class Say
+    {
+        const AUTHOR = '@author@';
+
+        public static function hello()
+        {
+            echo "Hello, @name@!\n";
+        }
+    }
+
+```
+
+becomes
+
+```php
+<?php
+
+    class Say
+    {
+        const AUTHOR = 'Test Author';
+
+        public static function hello()
+        {
+            echo "Hello, world!\n";
+        }
+    }
+
+```
+
+> Note that all occurrences of the tag are replaced in all files that are added to the PHAR.
+
 ### <a name="stub"></a>stub
 
 [Finder]: http://symfony.com/doc/current/components/finder.html
