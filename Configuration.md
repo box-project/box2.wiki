@@ -86,7 +86,7 @@ The value of `base-path` is used to find all of the files referred to by the `fi
 
 ### <a name="directories"></a>directories
 
-The `directories` setting is used to recursively find all files that are in the directory that end with **.php**.  These files will then be added to the PHAR, maintaining their relative directory structure.  Multiple paths can be provided as an array, or just one as a string.
+The `directories` setting is used to recursively find all files that are in the directory that end with **.php**.  These files will then be added to the PHAR, maintaining their relative directory structure.  Multiple paths can be provided as an array, or just one as a string.  By default, no value is set.
 
 > Note that any files in version control folders, such as .git, will be skipped.
 
@@ -116,12 +116,68 @@ Only these files are added to the PHAR:
             file2.php
 
 ### <a name="files"></a>files
+
+The `files` setting is used to list the files that will be added to the PHAR.  Unlike the `directories` setting, these are paths straight to files, not directories.  These files will maintain their relative directory structure.  Multiple files can be provided as an array, or just one as a string.  By default, no value is set.
+
 ### <a name="finder"></a>finder
+
+The `finder` setting is used to create one or more instances of the Symfony [Finder][Finder] class.  The value of this setting is an array of objects.  Each object lists the methods in the finder class to be called, along with a single value or an array of values  For each value provided, the method is called once.
+
+An example that configures two instances:
+
+```json
+{
+    "finder": [
+        {
+            "name": "*.php",
+            "exclude": "Tests",
+            "in": "src/vendors"
+        },
+        {
+            "name": ["*.php", "*.php5"],
+            "in": [
+                "src/lib",
+                "src/tests"
+            ]
+        }
+    ]
+}
+```
+
+Is the equivalent of this in PHP:
+
+```php
+<?php
+
+    use Symfony\Component\Finder\Finder;
+
+    $finder1 = new Finder;
+
+    $finder1->files()
+            ->ignoreVCS(true)
+            ->name('*.php')
+            ->exclude('Tests')
+            ->in('src/vendors');
+
+    $finder2 = new Finder;
+
+    $finder2->files()
+            ->ignoreVCS(true)
+            ->name('*.php')
+            ->name('*.php5')
+            ->in('src/lib')
+            ->in('src/tests');
+
+```
+
+> Note that `files()` and `ignoreVCS(true)` are always called.
+
 ### <a name="gitversion"></a>git-version
 ### <a name="main"></a>main
 ### <a name="output"></a>output
 ### <a name="replacements"></a>replacements
 ### <a name="stub"></a>stub
 
+[Finder]: http://symfony.com/doc/current/components/finder.html
 [mapPhar]: http://us2.php.net/manual/en/phar.mapphar.php
 [PharAlgorithms]: http://us3.php.net/manual/en/phar.constants.php#phar.constants.signature
