@@ -1,4 +1,8 @@
-To configure Box for your PHP ARchive (PHAR), you will need to create a `box.json` file.
+To configure Box for your PHP ARchive (PHAR), you will need to create a `box.json` file.  It is recommended that you place the configuration file in the root folder of your project, but you may place it anywhere.  To use a configuration file not in the current working directory, you will need to use the `--config` option when running Box:
+
+    $ php box.phar --config /path/to/box.json
+
+> When specifying the file to use for configuration, you can name it whatever you want.
 
 - [box.json](#example)
     - [algorithm](#algorithm)
