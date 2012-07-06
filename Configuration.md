@@ -121,7 +121,7 @@ The `files` setting is used to list the files that will be added to the PHAR.  U
 
 ### <a name="finder"></a>finder
 
-The `finder` setting is used to create one or more instances of the Symfony [Finder][Finder] class.  The value of this setting is an array of objects.  Each object lists the methods in the finder class to be called, along with a single value or an array of values  For each value provided, the method is called once.
+The `finder` setting is used to create one or more instances of the Symfony [Finder][Finder] class, which are then used to add all the files found.  The value of this setting is an array of objects.  Each object lists the methods in the finder class to be called, along with a single value or an array of values  For each value provided, the method is called once.
 
 An example that configures two instances:
 
@@ -173,6 +173,55 @@ Is the equivalent of this in PHP:
 > Note that `files()` and `ignoreVCS(true)` are always called.
 
 ### <a name="gitversion"></a>git-version
+
+The `git-version` setting tells Box that you want a special tag in any of your files to be replaced with the available Git tag or commit hash.  If a tag is available, it will be used over the commit hash.  If no repository is available, the setting is ignored.  By default, no value is set.
+
+This setting
+
+```json
+{
+    "git-version": "package_version"
+}
+```
+
+will cause a search and replace of all `@package_version@` occurrences with the current tag or commit hash.  This source code
+
+```php
+<?php
+
+    class MyApp
+    {
+        const VERSION = '@package_version@';
+    }
+
+```
+
+becomes this
+
+```php
+<?php
+
+    class MyApp
+    {
+        const VERSION = 'v1.0-RC1';
+    }
+
+```
+
+or this
+
+```php
+<?php
+
+    class MyApp
+    {
+        const VERSION = 'e54d16b';
+    }
+
+```
+
+> Note that if you already have a replacement set with the same name as the value provided to `git-version`, that value will take precedence over the one retrieved by Box.
+
 ### <a name="main"></a>main
 ### <a name="output"></a>output
 ### <a name="replacements"></a>replacements
