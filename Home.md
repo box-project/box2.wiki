@@ -81,7 +81,40 @@ The `alias` is the name of the stream used for loading files from within the PHA
 ```
 
 ### <a name="basepath"></a>base-path
+
+The value of `base-path` is used to find all of the files referred to by the `files` and `directories` settings.  It is also used to generate the relative paths for the files that have been found, including those found by the `finder` setting.  By default, the directory path to the configuration file is used.
+
 ### <a name="directories"></a>directories
+
+The `directories` setting is used to recursively find all files that are in the directory that end with **.php**.  These files will then be added to the PHAR, maintaining their relative directory structure.  Multiple paths can be provided as an array, or just one as a string.
+
+> Note that any files in version control folders, such as .git, will be skipped.
+
+Example directory:
+
+    /path/to/dir/
+        .git/
+            test.php
+        sub1/
+            file1.php
+            file2.php
+            file3.php3
+            file4.php4
+        sub2/
+            file1.jpg
+            file2.php
+            file3.phtml
+            file4.php5
+
+Only these files are added to the PHAR:
+
+    dir/
+        sub1/
+            file1.php
+            file2.php
+        sub2/
+            file2.php
+
 ### <a name="files"></a>files
 ### <a name="finder"></a>finder
 ### <a name="gitversion"></a>git-version
