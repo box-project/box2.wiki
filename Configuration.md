@@ -14,6 +14,8 @@ To configure Box for your PHP ARchive (PHAR), you will need to create a `box.jso
     - [files](#files)
     - [finder](#finder)
     - [git-version](#gitversion)
+    - [key](#key)
+        - key-pass
     - [main](#main)
     - [output](#output)
     - [replacements](#replacements)
@@ -227,6 +229,10 @@ or this
 ```
 
 > Note that if you already have a replacement set with the same name as the value provided to `git-version`, that value will take precedence over the one retrieved by Box.
+
+### <a name="key"></a>key (and key-pass)
+
+The `key` setting is the file path to your private key, which is used to sign the generated PHAR using OpenSSL.  If you have a password set for the private key, the `key-pass` value is the password to the private key.  Alternatively, you may set the value of `key-pass` to true in order to have Box prompt you for the password.  Keep in mind that prompt will be in clear text, but saves you from setting the password in the configuration file.
 
 ### <a name="main"></a>main
 
