@@ -1,2 +1,2 @@
 - [[Configuration]]
-    - [[Composer|ConfigComposer]]
+    - [[Composer|Composer-Configuration]]
