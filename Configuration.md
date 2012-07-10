@@ -27,7 +27,7 @@ To configure Box for your PHP ARchive (PHAR), you will need to create a `box.jso
 
 ```json
 {
-    "algorithm": 2,
+    "algorithm": "SHA1",
     "alias": "example.phar",
     "base-path": "/path/to/app",
     "directories": [
@@ -62,17 +62,7 @@ To configure Box for your PHP ARchive (PHAR), you will need to create a `box.jso
 
 ### <a name="algorithm"></a>algorithm
 
-The `algorithm` option is used to set what signature algorithm you want to use.  By default, this option is set to **Phar::SHA1**.  You may find other available algorithms at the [Phar constants][PharAlgorithms] page.  The decimal value of the constant is expected in the configuration file.  You can use the following table as a guide:
-
-- `Phar::MD5`: 1
-- `Phar::SHA1`: 2
-- `Phar::SHA256`: 3
-- `Phar::SHA512`: 4
-- `Phar::OPENSSL`: 5
-
-> A [request](/kherge/Box/issues/2) has been opened for a better way of setting algorithms.
-
-> A [request](/kherge/Box/issues/3) has been opened to support using OpenSSL for signing.
+The `algorithm` option is used to set what signature algorithm you want to use.  By default, this option is set to **SHA1**.  You may find other available algorithms at the [Phar constants][PharAlgorithms] page.  The value for this option is the class constant name for the algorithm.
 
 ### <a name="alias"></a>alias
 
