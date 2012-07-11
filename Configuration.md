@@ -10,6 +10,7 @@ To configure Box for your PHP ARchive (PHAR), you will need to create a `box.jso
     - [algorithm](#algorithm)
     - [alias](#alias)
     - [base-path](#basepath)
+    - [blacklist](#blacklist)
     - [directories](#directories)
     - [files](#files)
     - [finder](#finder)
@@ -81,6 +82,10 @@ The `alias` is the name of the stream used for loading files from within the PHA
 ### <a name="basepath"></a>base-path
 
 The value of `base-path` is used to find all of the files referred to by the `files` and `directories` settings.  It is also used to generate the relative paths for the files that have been found, including those found by the `finder` setting.  By default, the directory path to the configuration file is used.
+
+### <a name="blacklist"></a>blacklist
+
+The `blacklist` option is used to prevent one or more files from being added to the PHAR when found using the `directories` or `finder` options.  Each value to the array is a relative path to the file that needs to be blacklisted.
 
 ### <a name="directories"></a>directories
 
