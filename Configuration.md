@@ -1,7 +1,5 @@
 For information on what you do with these settings, please see the documentation for the [[create command|Commands#wiki-create]]
 
-> When specifying the file to use for configuration, you can name it whatever you want.
-
 # Table of Contents
 
 - [box.json](#example)
