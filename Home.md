@@ -1,2 +1,3 @@
+- [[Commands]]
 - [[Configuration]]
     - [[Composer|Composer-Configuration]]
