@@ -27,6 +27,10 @@ For information on what you do with these settings, please see the documentation
     "algorithm": "SHA1",
     "alias": "example.phar",
     "base-path": "/path/to/app",
+    "blacklist": [
+        "dir/one/a.php",
+        "dir/two/b.php"
+    ],
     "directories": [
         "dir/one",
         "dir/two"
@@ -47,6 +51,8 @@ For information on what you do with these settings, please see the documentation
         }
     ],
     "git-version": "package_version",
+    "key": "dev/private.key",
+    "key-pass": true,
     "main": "bin/main.php",
     "output": "example.phar",
     "replacements": {
