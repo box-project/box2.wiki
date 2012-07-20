@@ -1,7 +1,5 @@
 # Box
 
-[![Build Status](https://secure.travis-ci.org/kherge/Box.png?branch=master)](http://travis-ci.org/kherge/Box)
-
 Box is a library and command line application for simplifying the PHAR creation process.
 
 ## Features
