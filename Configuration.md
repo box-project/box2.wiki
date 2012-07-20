@@ -1,8 +1,9 @@
 For information on what you do with these settings, please see the documentation for the [[create command|Commands#wiki-create]].
 
-# Table of Contents
+## Table of Contents
 
-- [box.json](#example)
+- [Example](#example)
+- [Settings](#settings)
     - [algorithm](#algorithm)
     - [alias](#alias)
     - [base-path](#basepath)
@@ -21,9 +22,11 @@ For information on what you do with these settings, please see the documentation
     - [replacements](#replacements)
     - [stub](#stub)
 
-## <a name="example"></a>box.json
+## <a name="example"></a>Example
 
 > This is an example box.json file that uses all of the available settings.
+
+**box.json**
 
 ```json
 {
@@ -38,9 +41,17 @@ For information on what you do with these settings, please see the documentation
         "dir/one",
         "dir/two"
     ],
+    "directories-bin": [
+        "dir/one-assets",
+        "dir/two-assets"
+    ],
     "files": [
         "file/one.php",
         "file/two.php"
+    ],
+    "files-bin": [
+        "file/one.png",
+        "file/two.png"
     ],
     "finder": [
         {
@@ -49,6 +60,17 @@ For information on what you do with these settings, please see the documentation
         },
         {
             "name": "*.php",
+            "exclude": "Tests",
+            "in": "lib/one"
+        }
+    ],
+    "finder-bin": [
+        {
+            "name": "*.png",
+            "in": "lib/one"
+        },
+        {
+            "name": "*.png",
             "exclude": "Tests",
             "in": "lib/one"
         }
@@ -65,6 +87,10 @@ For information on what you do with these settings, please see the documentation
     "stub": "src/stub.php"
 }
 ```
+
+## <a name="settings"></a>Settings
+
+This is a complete list of available settings and their purpose.
 
 ### <a name="algorithm"></a>algorithm
 
