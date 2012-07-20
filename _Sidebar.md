@@ -1,5 +1,6 @@
 # Table of Contents
 
 - [[Home]]
-- [[Commands]]
-- [[Configuration]]
+- Usage
+    - [[Commands]]
+    - [[Configuration]]
