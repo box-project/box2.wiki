@@ -8,8 +8,11 @@ For information on what you do with these settings, please see the documentation
     - [base-path](#basepath)
     - [blacklist](#blacklist)
     - [directories](#directories)
+    - [directories-bin](#directories-bin)
     - [files](#files)
+    - [files-bin](#files-bin)
     - [finder](#finder)
+    - [finder-bin](#finder-bin)
     - [git-version](#gitversion)
     - [key](#key)
         - key-pass
@@ -120,9 +123,21 @@ Only these files are added to the PHAR:
         sub2/
             file2.php
 
+### <a name="directories-bin"></a>directories-bin
+
+Same as `directories`, but is safe for binary files.
+
+> Note that files added using this setting will be added as-is.  This means that no replacements or white space stripping is performed.
+
 ### <a name="files"></a>files
 
 The `files` setting is used to list the files that will be added to the PHAR.  Unlike the `directories` setting, these are paths straight to files, not directories.  These files will maintain their relative directory structure.  Multiple files can be provided as an array, or just one as a string.  By default, no value is set.
+
+### <a name="files-bin"></a>files-bin
+
+Same as `files`, but is safe for binary files.
+
+> Note that files added using this setting will be added as-is.  This means that no replacements or white space stripping is performed.
 
 ### <a name="finder"></a>finder
 
@@ -176,6 +191,12 @@ Is the equivalent of this in PHP:
 ```
 
 > Note that `files()` and `ignoreVCS(true)` are always called.
+
+### <a name="finder-bin"></a>finder-bin
+
+Same as `finder`, but is safe for binary files.
+
+> Note that files added using this setting will be added as-is.  This means that no replacements or white space stripping is performed.
 
 ### <a name="gitversion"></a>git-version
 
