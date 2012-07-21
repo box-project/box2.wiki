@@ -1,32 +1,42 @@
 ## Available Commands
 
-- [create](#create)
-- [extract](#extract)
-- [info](#info)
-- [update](#update)
-- [validate](#validate)
-- [verify](#verify)
+- [Create](#create)
+- [Extract](#extract)
+- [Info](#info)
+- [Update](#update)
+- [Validate](#validate)
+- [Verify](#verify)
 
-### <a name="create"></a>create
+### <a name="create"></a>Create
+
+> Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
 ```bash
 $ php box.phar create
 ```
 
-The `create` command will generate a new PHAR.  If a PHAR with the configured name already exists, the existing PHAR will be deleted.  By default, Box will check `box.json`, and then `box.dist.json` for configuration settings.  You may specify an alternative location or name for the configuration file by using the `--config` option.
+The `create` command is used to create a new PHAR.
 
-### <a name="extract"></a>extract
+By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box-dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
+
+### <a name="extract"></a>Extract
+
+> Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
 ```bash
-$ php box.phar extract name.phar
+$ php box.phar extract PHAR
 ```
 
-The `extract` command will extract the contents of the specified PHAR.  By default, using the example above, the contents of the PHAR will be extracted to `name.phar-contents`.  You may change where the contents are extracted to by using the `--out` option.
+The `extract` command will extract the contents of a `PHAR` file.
+
+By default, everything in the PHAR will be extracted.  You may cherry pick which files, or directories, you want by using the `--want` option (one or more times).  The value expected by the `--want` option is the relative path in the PHAR.
+
+Also by default, the contents are extracted to a directory called `PHAR-contents`, where `PHAR` is the name of the PHAR file.  The new directory will be in the same one as the `PHAR` file, overwriting an existing files.  You may change where the contents are extracted to by using the `--out` option.  Note that if you use the `--want` option, the files will be placed in their relative location in the `--out` path.
 
 ### <a name="info"></a>info
 
 ```bash
-$ php box.phar info
+$ php box.phar info [PHAR]
 ```
 
 The `info` command, without any arguments, will display the PHAR extension's
@@ -50,9 +60,9 @@ are shown.
 $ php box.phar update
 ```
 
-The `update` command will check this repository for a new version of Box.  If an update is found, the update will be loaded and the new Box application will replace the current one.
+The `update` command will update the Box application.
 
-> Note: Because no "stable" version has been released yet, all updates will be for the latest development release.
+By default, the application will not update itself if it is already current.  To force an update, you will need to use the `--force`.
 
 ### <a name="validate"></a>validate
 
@@ -60,12 +70,18 @@ The `update` command will check this repository for a new version of Box.  If an
 $ php box.phar validate
 ```
 
-The `validate` command will validate the configuration file in the current work directory for invalid configuration options or syntax.  An alternative configuration file path may be specified using the `--config` option.
+The `validate` command will validate the configuration file.
+
+By default, and like the `create` command, the command will check for `box.json` and then `box-dist.json` for validation.  You may specify the configuration file's location by using the `--config` option.
+
+The command will first check if the file contains valid JSON data.  If it is valid, it will then check for invalid configuration settings.  Any error messages should provide enough information to help you narrow down and fix any configuration issues.
 
 ### <a name="verify"></a>verify
 
 ```bash
-$ php box.phar verify name.phar
+$ php box.phar verify `PHAR`
 ```
 
-The `verify` command will verify the PHAR's signature.  If the PHAR is signed using OpenSSL, be sure that the corresponding public is properly named in the same directory as the PHAR.
+The `verify` command verifies the `PHAR`'s signature.
+
+If the `PHAR` has been signed using a private key, you will need to have the `openssl` extension installed and available.  Also be sure to have the `PHAR`'s public key in the same directory with the appropriate name name (`PHAR`.pubkey).
