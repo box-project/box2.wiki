@@ -2,4 +2,4 @@
 - Usage
     - [[Commands]]
     - [[Configuration]]
-        - [[Composer Example|Composer Configuration]]
+        - [[Examples]]
