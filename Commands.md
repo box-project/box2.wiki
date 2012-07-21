@@ -17,7 +17,7 @@ $ php box.phar create
 
 The `create` command is used to create a new PHAR.
 
-By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box-dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
+By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box.dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
 
 ### <a name="extract"></a>Extract
 
@@ -72,7 +72,7 @@ $ php box.phar validate
 
 The `validate` command will validate the configuration file.
 
-By default, and like the `create` command, the command will check for `box.json` and then `box-dist.json` for validation.  You may specify the configuration file's location by using the `--config` option.
+By default, and like the `create` command, the command will check for `box.json` and then `box.dist.json` for validation.  You may specify the configuration file's location by using the `--config` option.
 
 The command will first check if the file contains valid JSON data.  If it is valid, it will then check for invalid configuration settings.  Any error messages should provide enough information to help you narrow down and fix any configuration issues.
 
