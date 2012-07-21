@@ -7,6 +7,7 @@ For information on what you do with these settings, please see the documentation
     - [algorithm](#algorithm)
     - [alias](#alias)
     - [base-path](#basepath)
+    - [chmod](#chmod)
     - [blacklist](#blacklist)
     - [directories](#directories)
     - [directories-bin](#directories-bin)
@@ -37,6 +38,7 @@ For information on what you do with these settings, please see the documentation
         "dir/one/a.php",
         "dir/two/b.php"
     ],
+    "chmod": "0755",
     "directories": [
         "dir/one",
         "dir/two"
@@ -117,6 +119,10 @@ The value of `base-path` is used to find all of the files referred to by the `fi
 ### <a name="blacklist"></a>blacklist
 
 The `blacklist` option is used to prevent one or more files from being added to the PHAR when found using the `directories` or `finder` options.  Each value to the array is a relative path to the file that needs to be blacklisted.
+
+### <a name="chmod"></a>chmod
+
+The `chmod` option is the file permission mode to set the PHAR to after it is created.  The permission mode must be a string containing octal numbers like "0755".  By default, the permission mode is not changed.
 
 ### <a name="directories"></a>directories
 
