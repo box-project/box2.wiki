@@ -1,10 +1,11 @@
-A nice example of Box creating PHARs is by using it on [Composer][Composer], a very popular PHP package manager.  First you will need to clone Composer's [repository][repository].  You will then need to create a new file in the root of the repository, called `box.json`, with the following JSON data.
+A nice example of Box creating PHARs is by using it on [Composer][Composer], a very popular PHP package manager.  First you will need to clone Composer's [repository][repository] and install its dependencies.  You will then need to create a new file in the root of the repository, called `box.json`, with the following JSON data.
 
 **box.json**
 
 ```json
 {
     "alias": "composer.phar",
+    "chmod": "0755",
     "directories": ["src"],
     "files": ["LICENSE"],
     "finder": [
