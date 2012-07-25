@@ -6,6 +6,9 @@
 - [Update](#update)
 - [Validate](#validate)
 - [Verify](#verify)
+- Edit PHARs
+    - [Add](#edit-add)
+    - [Remove](#edit-remove)
 - Private Key
     - [Create](#priv-create)
     - [Extract](#priv-extract)
@@ -88,6 +91,32 @@ $ php box.phar verify `PHAR`
 The `verify` command verifies the `PHAR`'s signature.
 
 If the `PHAR` has been signed using a private key, you will need to have the `openssl` extension installed and available.  Also be sure to have the `PHAR`'s public key in the same directory with the appropriate name name (`PHAR`.pubkey).
+
+### Edit PHARs
+
+Box can also edit existing PHARs.
+
+#### <a name="edit-add"></a>Add
+
+```bash
+$ php box.phar edit:add PHAR FILE RELATIVE
+```
+
+The `edit:add` command will add, or replace an existing, `FILE` to the `PHAR`.
+
+Like creating a new PHAR, the command will process the file before inserting it.  If the file is a binary file, you will need to use the `--bin` option to prevent it from becoming corrupt.  If the file is a stub, you will need to use the `--stub` option to replace the PHAR's stub.
+
+By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box.dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
+
+#### <a name="edit-remove"></a>Remove
+
+```bash
+$ php box.phar edit:remove PHAR RELATIVE
+```
+
+The `edit:remove` command will remove an existing file in the `PHAR`.
+
+The `RELATIVE` path is the relative path of the file inside the `PHAR`.
 
 ### Private Key
 
