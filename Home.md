@@ -5,6 +5,9 @@ Box is a library and command line application for simplifying the PHAR creation 
 ## Features
 
 - Create new PHARs with a simple configuration file.
+    - Supports whole PHAR compression and signing using a private key.
+- Create private keys and extract public keys.
+- Add, replace, and remove files in existing PHARs.
 - Extract existing PHARs, with option to cherry pick files.
 - Display PHAR extension and file information.
 - Verify PHAR signatures.
