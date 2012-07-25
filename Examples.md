@@ -27,7 +27,7 @@ Here is a collection of example configuration files for a variety of popular PHA
 
 ## <a name="silex"></a>Silex
 
-> For this example, you will need to copy the stub in [this script](https://github.com/fabpot/Silex/blob/master/src/Silex/Util/Compiler.php) into a file called `stub.php`.
+> For this example, you will need to copy the stub in [this script](https://github.com/fabpot/Silex/blob/master/src/Silex/Util/Compiler.php) into a file called `stub.php`.  This example will also produce a "fat" Silex PHAR.
 
 ```json
 {
