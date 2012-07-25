@@ -32,18 +32,13 @@ Here is a collection of example configuration files for a variety of popular PHA
 ```json
 {
     "alias": "silex.phar",
-    "files": [
-        "LICENSE"
-    ],
+    "files": ["LICENSE"],
     "finder": [
         {
             "name": "*.php",
             "notName": "Compiler.php",
             "exclude": ["Tests", "tests", "test-suite"],
-            "in": [
-                "src",
-                "vendor"
-            ]
+            "in": ["src", "vendor"]
         }
     ],
     "output": "silex.phar",
