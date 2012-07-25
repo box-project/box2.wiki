@@ -6,6 +6,9 @@
 - [Update](#update)
 - [Validate](#validate)
 - [Verify](#verify)
+- Private Key
+    - [Create](#priv-create)
+    - [Extract](#priv-extract)
 
 ### <a name="create"></a>Create
 
@@ -85,3 +88,31 @@ $ php box.phar verify `PHAR`
 The `verify` command verifies the `PHAR`'s signature.
 
 If the `PHAR` has been signed using a private key, you will need to have the `openssl` extension installed and available.  Also be sure to have the `PHAR`'s public key in the same directory with the appropriate name name (`PHAR`.pubkey).
+
+### Private Key
+
+Box includes a couple of simple commands to create private keys and extract their public keys.
+
+#### <a name="priv-create"></a>Create
+
+```bash
+$ php box.phar key:create
+```
+
+The `key:create` command will generate a new private key.
+
+By default, the command will create a generate an RSA 1024-bit key in PEM format and save it to a file called `private.key` in the current working directory.  To change the key type, you may use the `--type` option.  To change the key size by using the `--bits` option.  You may also change where the generated private key is saved to by using the `--out` option.
+
+The command will prompt for a new passphrase, which you can skip by simply not entering one and hitting <ENTER>.  If you would like to specify the passphrase as a command line option, you may use the `--passphrase` option.
+
+#### <a name="priv-extract"></a>Extract
+
+```bash
+$ php box.phar key:extract
+```
+
+The `key:extract` command will extract the public key from an existing private key.
+
+By default, the command will use the `private.key` file in the current working directory and output the public key to a file called `public.key` in the current working directory.  You may specify where the private key is by using the `--in` option.  You may also specify where you want the public key to be saved to by using the `--out` option.
+
+The command will prompt for the private key's passphrase, which you can skip, if the private key does not have one, by simply not entering one and hitting <ENTER>.  If you would like to specify the passphrase as a command line option, you may use the `--passphrase` option.
