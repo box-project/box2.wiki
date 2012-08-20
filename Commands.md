@@ -1,147 +1,119 @@
 ## Available Commands
 
-- [create](#create)
+- [add](#add)
+- [build](#build)
 - [extract](#extract)
 - [info](#info)
 - [update](#update)
 - [validate](#validate)
 - [verify](#verify)
-- Edit PHARs
-    - [Add](#edit-add)
-    - [Remove](#edit-remove)
 - Private Key
-    - [Create](#priv-create)
-    - [Extract](#priv-extract)
+    - [openssl:create-private](#priv-create)
+    - [openssl:extract-public](#priv-extract)
 
-### <a name="create"></a>create
+#### <a name="add"></a>add
+
+```
+add [-b|--bin] [-c|--configuration="..."] [-m|--main] [-r|--replace] [-s|--stub] phar external [internal]
+```
+
+The `add` command will add, or replace an existing, file to the PHAR.
+
+The `external` argument is the file path to the file.  The `internal` argument is the file path inside the PHAR to store the file in, and required by all scenarios except for when using the `--stub` option.
+
+- To replace an existing file, you need to use the `--replace` option.
+- To add a binary file, you will need to use the `--bin` option to prevent the application from potentially damaging the file data.
+- To replace a main script, you will want to use the `--main` option to treat it as a main script file.
+- To replace the stub, you will need to use the `--stub` option.
+
+### <a name="create"></a>build
 
 > Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
-```bash
-$ php box.phar create
+```
+build [-c|--configuration="..."]
 ```
 
-The `create` command is used to create a new PHAR.
+The `build` command is used to create a new PHAR.
 
-By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box.dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
+The command will use the configuration file to create the new PHAR.  The configuration file used is either one you specified (using `--configuration`), `box.json`, or `box.dist.json` in that order.  By default, you will only see the build start and build end messages.  However, by using the `--verbose` option, you may see additional messages that better describe the build process.
 
 ### <a name="extract"></a>extract
 
 > Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
-```bash
-$ php box.phar extract PHAR
+```
+extract [-o|--out="..."] [-w|--want="..."] phar
 ```
 
 The `extract` command will extract the contents of a `PHAR` file.
 
-By default, everything in the PHAR will be extracted.  You may cherry pick which files, or directories, you want by using the `--want` option (one or more times).  The value expected by the `--want` option is the relative path in the PHAR.
-
-Also by default, the contents are extracted to a directory called `PHAR-contents`, where `PHAR` is the name of the PHAR file.  The new directory will be in the same one as the `PHAR` file, overwriting an existing files.  You may change where the contents are extracted to by using the `--out` option.  Note that if you use the `--want` option, the files will be placed in their relative location in the `--out` path.
+The command will extract the contents of the `phar` to a directory called `PHAR-contents`, where `PHAR` is the name of the PHAR file.  You may specify an alternative output directory by using the `--out` option.  You may also cherry pick what files you need by using the `--want` option one or more times.
 
 ### <a name="info"></a>info
 
-```bash
-$ php box.phar info [PHAR]
+```
+info [phar]
 ```
 
-The `info` command, without any arguments, will display the PHAR extension's
+The `info` command displays the PHAR extension information: current version, supported compression algorithms, and supported signature algorithms.
 
-- API version
-- supported compression algorithms
-- and supported signature algorithms
-
-The command will accept one or more arguments, which are paths to PHAR files.  For each PHAR file, the
-
-- used API version
-- compression algorithm
-- availability of metadata
-- and signature algorithm
-
-are shown.
+If `phar` is given, the PHAR's information will be displayed: API version, compression algorithm used (if any), signature algorithm used.
 
 ### <a name="update"></a>update
 
-```bash
-$ php box.phar update
+```
+update [-u|--upgrade] [-r|--redo]
 ```
 
 The `update` command will update the Box application.
 
-By default, the application will not update itself if it is already current.  To force an update, you will need to use the `--force`.
+The command will only update itself within the same major version.  To upgrade the application, you will need to use the `--upgrade` option.  If the application is already current, you may force a re-download using the `--redo` option.
 
 ### <a name="validate"></a>validate
 
-```bash
-$ php box.phar validate
+```
+validate [configuration]
 ```
 
 The `validate` command will validate the configuration file.
 
-By default, and like the `create` command, the command will check for `box.json` and then `box.dist.json` for validation.  You may specify the configuration file's location by using the `--config` option.
+> NOTE: The way the configuration file is found is similar to that of the `build` command.  The difference being that the alternative configuration file path is an argument, not an option.
 
-The command will first check if the file contains valid JSON data.  If it is valid, it will then check for invalid configuration settings.  Any error messages should provide enough information to help you narrow down and fix any configuration issues.
+The validate command checks for invalid syntax, and also for invalid configuration settings.  By default, only a pass or fail message is displayed.  To view details about invalid configuration files, you will need to use the `--verbose` option.
 
 ### <a name="verify"></a>verify
 
-```bash
-$ php box.phar verify `PHAR`
+```
+verify phar
 ```
 
-The `verify` command verifies the `PHAR`'s signature.
+The `verify` command verifies the `phar`'s signature.
 
-If the `PHAR` has been signed using a private key, you will need to have the `openssl` extension installed and available.  Also be sure to have the `PHAR`'s public key in the same directory with the appropriate name name (`PHAR`.pubkey).
-
-### Edit PHARs
-
-Box can also edit existing PHARs.
-
-#### <a name="edit-add"></a>Add
-
-```bash
-$ php box.phar edit:add PHAR FILE RELATIVE
-```
-
-The `edit:add` command will add, or replace an existing, `FILE` to the `PHAR`.
-
-Like creating a new PHAR, the command will process the file before inserting it.  If the file is a binary file, you will need to use the `--bin` option to prevent it from becoming corrupt.  If the file is a stub, you will need to use the `--stub` option to replace the PHAR's stub.
-
-By default, the command will attempt to locate one of two possible configuration files in the current working directory.  First, it will check for `box.json`, and if that does not exist, it will check for `box.dist.json`.  If neither of these files could not be found, the command will exit with an error message.  If you have placed your configuration file elsewhere, or have named it something else, you may use the `--config` option to tell Box which file to use.
-
-#### <a name="edit-remove"></a>Remove
-
-```bash
-$ php box.phar edit:remove PHAR RELATIVE
-```
-
-The `edit:remove` command will remove an existing file in the `PHAR`.
-
-The `RELATIVE` path is the relative path of the file inside the `PHAR`.
+If the `phar` has been signed using a private key, you will need to have the `openssl` extension installed and available.  Also be sure to have the `phar`'s public key in the same directory with the appropriate name name (`phar`.pubkey).
 
 ### Private Key
 
 Box includes a couple of simple commands to create private keys and extract their public keys.
 
-#### <a name="priv-create"></a>Create
+#### <a name="priv-create"></a>openssl:create-private
 
 ```bash
-$ php box.phar key:create
+openssl:create-private [-b|--bits="..."] [-o|--out="..."] [-p|--prompt] [-t|--type="..."]
 ```
 
-The `key:create` command will generate a new private key.
+The `openssl:create-private` command will create a new private key.
 
 By default, the command will create a generate an RSA 1024-bit key in PEM format and save it to a file called `private.key` in the current working directory.  To change the key type, you may use the `--type` option.  To change the key size by using the `--bits` option.  You may also change where the generated private key is saved to by using the `--out` option.
 
-The command will prompt for a new passphrase, which you can skip by simply not entering one and hitting <ENTER>.  If you would like to specify the passphrase as a command line option, you may use the `--passphrase` option.
+If `--prompt` is used, the command will prompt for a passphrase for the new private key.
 
-#### <a name="priv-extract"></a>Extract
+#### <a name="priv-extract"></a>openssl:extract-public
 
 ```bash
-$ php box.phar key:extract
+openssl:extract-public [-o|--out="..."] [-p|--prompt] private
 ```
 
-The `key:extract` command will extract the public key from an existing private key.
+The `openssl:extract-public` command will extract the public key from an existing `private` key.
 
-By default, the command will use the `private.key` file in the current working directory and output the public key to a file called `public.key` in the current working directory.  You may specify where the private key is by using the `--in` option.  You may also specify where you want the public key to be saved to by using the `--out` option.
-
-The command will prompt for the private key's passphrase, which you can skip, if the private key does not have one, by simply not entering one and hitting <ENTER>.  If you would like to specify the passphrase as a command line option, you may use the `--passphrase` option.
+If a password is required to use the private key, you will need to use the `--prompt` option.  By default, the public key is extracted to `public.key`.  You may specify an alternative file path by using the `--out` option.
