@@ -15,8 +15,9 @@ Box is a library and command line application for simplifying the PHAR creation 
 ## Example
 
 ```shell
-$ php box.phar create
-Creating PHAR... done.
+$ php box.phar build
+BUILD Building PHAR...
+BUILD Done!
 $ php example.phar
 Hello, world!
 ```
