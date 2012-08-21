@@ -4,6 +4,7 @@
 - [build](#build)
 - [extract](#extract)
 - [info](#info)
+- [remove](#remove)
 - [update](#update)
 - [validate](#validate)
 - [verify](#verify)
@@ -59,6 +60,18 @@ info [phar]
 The `info` command displays the PHAR extension information: current version, supported compression algorithms, and supported signature algorithms.
 
 If `phar` is given, the PHAR's information will be displayed: API version, compression algorithm used (if any), signature algorithm used.
+
+### <a name="remove"></a>remove
+
+```
+remove phar internal1 ... [internalN]
+```
+
+The `remove` command will remove one or more files from a PHAR.
+
+The `internal` argument is the internal path of the PHAR to the file.  You may specify multiple file paths to delete more than one file at a time.
+
+> NOTE: The command will not work with directories.
 
 ### <a name="update"></a>update
 
