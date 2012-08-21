@@ -54,12 +54,12 @@ The command will extract the contents of the `phar` to a directory called `PHAR-
 ### <a name="info"></a>info
 
 ```
-info [phar]
+info [-l|--list] [phar]
 ```
 
 The `info` command displays the PHAR extension information: current version, supported compression algorithms, and supported signature algorithms.
 
-If `phar` is given, the PHAR's information will be displayed: API version, compression algorithm used (if any), signature algorithm used.
+If `phar` is given, the PHAR's information will be displayed: API version, compression algorithm used (if any), signature algorithm used.  If the `--list` option is used, the command will also display the list of files and directories inside the PHAR.
 
 ### <a name="remove"></a>remove
 
