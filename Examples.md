@@ -47,6 +47,20 @@ Here is a collection of example configuration files for a variety of popular PHA
 }
 ```
 
+## <a name="slim"></a>Slim
+
+> Echos `#!` since no custom stub is used.  Autoloading enabled on load.
+
+```json
+{
+    "alias": "slim.phar",
+    "directories": ["Slim"],
+    "main": "Slim/Slim.php",
+    "output": "Slim.phar",
+    "stub": true
+}
+```
+
 ## <a name="symfony"></a>Symfony
 
 > This example is just a "let's see if I can do it" sort of thing.
