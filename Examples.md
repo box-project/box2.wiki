@@ -2,6 +2,7 @@ Here is a collection of example configuration files for a variety of popular PHA
 
 - [Composer](#composer)
 - [Silex](#silex)
+- [Symfony](#symfony)
 
 ## <a name="composer"></a>Composer
 
@@ -43,5 +44,30 @@ Here is a collection of example configuration files for a variety of popular PHA
     ],
     "output": "silex.phar",
     "stub": "stub.php"
+}
+```
+
+## <a name="symfony"></a>Symfony
+
+> This example is just a "let's see if I can do it" sort of thing.
+
+1. Clone [Symfony](https://github.com/symfony/symfony)
+1. Run `composer install --dev`
+1. Paste the following configuration into `box.json`
+
+The configuration settings will build a massive PHAR that includes not only the entire Symfony library, but also its dependencies and non-source code assets.  Because of the sheer size of the entire project, it may take a few minutes to build.  You can require the PHAR and the Symfony autoloader will kick in.  There is an issue with the `#!` being echo'd, which can easily be remedied using a custom stub.
+
+```json
+{
+    "alias": "symfony.phar",
+    "finder": [
+        {
+            "exclude": ["Tests", "Test", "tests", "test"],
+            "in": ["src", "vendor"]
+        }
+    ],
+    "main": "autoload.php.dist",
+    "output": "symfony.phar",
+    "stub": true
 }
 ```
