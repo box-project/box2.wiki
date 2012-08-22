@@ -2,6 +2,7 @@ Here is a collection of example configuration files for a variety of popular PHA
 
 - [Composer](#composer)
 - [Silex](#silex)
+- [Slim](#slim)
 - [Symfony](#symfony)
 
 ## <a name="composer"></a>Composer
