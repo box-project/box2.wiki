@@ -22,10 +22,13 @@ $ php example.phar
 Hello, world!
 ```
 
+Once you have read the available [[commands|Commands]] and [[configuration settings|Configuration]], you may want to check out the [example PHAR project][example].
+
 ## Support
 
 Please search the [issue tracker][Issues] before opening a new issue.
 
 [commands]: https://github.com/kherge/Box/wiki/Commands
 [config]: https://github.com/kherge/Box/wiki/Configuration
+[example]: https://github.com/kherge/BoxExample
 [Issues]: https://github.com/kherge/Box/issues
