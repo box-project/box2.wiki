@@ -1,4 +1,4 @@
-For information on what you do with these settings, please see the documentation for the [[build command|Commands#wiki-create]].
+For information on what you do with these settings, please see the documentation for the [[build command|Commands#wiki-build]].
 
 ## Table of Contents
 
