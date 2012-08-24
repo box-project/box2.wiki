@@ -27,7 +27,7 @@ The `external` argument is the file path to the file.  The `internal` argument i
 - To replace a main script, you will want to use the `--main` option to treat it as a main script file.
 - To replace the stub, you will need to use the `--stub` option.
 
-### <a name="create"></a>build
+### <a name="build"></a>build
 
 > Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
@@ -37,7 +37,7 @@ build [-c|--configuration="..."]
 
 The `build` command is used to create a new PHAR.
 
-The command will use the configuration file to create the new PHAR.  The configuration file used is either one you specified (using `--configuration`), `box.json`, or `box.dist.json` in that order.  By default, you will only see the build start and build end messages.  However, by using the `--verbose` option, you may see additional messages that better describe the build process.
+The command will use the [[configuration file|Configuration]] to create the new PHAR.  The configuration file used is either one you specified (using `--configuration`), `box.json`, or `box.dist.json` in that order.  By default, you will only see the build start and build end messages.  However, by using the `--verbose` option, you may see additional messages that better describe the build process.
 
 ### <a name="extract"></a>extract
 
