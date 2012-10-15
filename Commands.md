@@ -14,11 +14,13 @@
 
 #### <a name="add"></a>add
 
+> Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
+
 ```
 add [-b|--bin] [-c|--configuration="..."] [-m|--main] [-r|--replace] [-s|--stub] phar external [internal]
 ```
 
-The `add` command will add, or replace an existing, file to the PHAR.
+The `add` command will add, or replace an existing, file in the PHAR.
 
 The `external` argument is the file path to the file.  The `internal` argument is the file path inside the PHAR to store the file in, and required by all scenarios except for when using the `--stub` option.
 
@@ -62,6 +64,8 @@ The `info` command displays the PHAR extension information: current version, sup
 If `phar` is given, the PHAR's information will be displayed: API version, compression algorithm used (if any), signature algorithm used.  If the `--list` option is used, the command will also display the list of files and directories inside the PHAR.
 
 ### <a name="remove"></a>remove
+
+> Requires that the `phar.readonly` PHP INI setting be disabled (i.e. set to `0`).
 
 ```
 remove phar internal1 ... [internalN]
