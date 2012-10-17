@@ -1,4 +1,5 @@
 - [[Home]]
+- [[API]]
 - Usage
     - [[Commands]]
     - [[Configuration]]
