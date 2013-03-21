@@ -15,7 +15,11 @@ Using box.phar
     "alias": "composer.phar",
     "chmod": "0755",
     "directories": ["src"],
-    "files": ["LICENSE"],
+    "files": [
+        "LICENSE",
+        "res/composer-schema.json",
+        "res/spdx-identifier.json"
+    ],
     "finder": [
         {
             "name": "*.php",
@@ -40,6 +44,8 @@ Using kherge/box (Composer)
     "directories": ["src"],
     "files": [
         "LICENSE",
+        "res/composer-schema.json",
+        "res/spdx-identifier.json",
         "vendor/herrera-io/file-system-functions/src/lib/fs_functions.php",
         "vendor/herrera-io/json/src/lib/json_version.php",
         "vendor/herrera-io/phar-update/src/lib/constants.php"
