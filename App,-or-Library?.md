@@ -39,4 +39,4 @@ To avoid the loader from generating errors about missing required files, you may
 The Application
 ---------------
 
-tbw
+The Box application provides a command line interface to the Library. It attempts to replace any Phar specific code with a simple JSON configuration file. If you do not need the amount of control offered by the Library, using the Application may be more suitable. The Application itself can be built using itself. This wiki will also provide examples on how it can be used with other Phar applications created by other developers.
