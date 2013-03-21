@@ -2,4 +2,5 @@
 - Examples
   - [[Composer]]
 - Notes
+  - [[App, or Library?]]
   - [[Box Dependencies]]
