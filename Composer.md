@@ -1,4 +1,5 @@
-## As App
+Using box.phar
+--------------
 
 ```json
 {
@@ -20,7 +21,8 @@
 }
 ```
 
-## As Dependency
+Using kherge/box (Composer)
+---------------------------
 
 ```json
 {
