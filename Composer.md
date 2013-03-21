@@ -1,4 +1,11 @@
-These are configuration settings that can be used to build the [Composer](https://github.com/composer/composer) Phar, a popular dependency management application.
+These are configuration settings that can be used to build the [Composer](https://github.com/composer/composer) Phar, a popular dependency management application. To build Composer using Box:
+
+1. Clone the Composer repository: `git clone https://github.com/composer/composer.git`
+1. Install its dependencies: `php composer.phar install`
+1. Create the `box.json` configuration file in **Using box.phar**.
+1. Run Box build: `php box.phar build`
+
+You will now have a file called `composer.phar` which should be identical in functionality, and nearly identical in file size (if not smaller) than the original Phar.
 
 Using box.phar
 --------------
