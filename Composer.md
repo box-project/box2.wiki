@@ -1,3 +1,5 @@
+These are configuration settings that can be used to build the [Composer](https://github.com/composer/composer) Phar, a popular dependency management application.
+
 Using box.phar
 --------------
 
