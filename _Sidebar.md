@@ -1,6 +1,3 @@
 - [[Home]]
-- [[API]]
-- Usage
-    - [[Commands]]
-    - [[Configuration]]
-        - [[Examples]]
+- Examples
+  - [[Composer]]
