@@ -1,15 +1,12 @@
-When using the Phar, you will want to require `Slim.phar` instead of `Slim/Slim.php`.
+Like using Slim, it was pretty easy to use Box to build a Slim Phar.
 
 Using box.phar
 --------------
 
 ```json
 {
-    "directories": [
-        "Slim",
-        "vendor"
-    ],
-    "main": "vendor/autoload.php",
+    "directories": "Slim",
+    "main": "Slim/Slim.php",
     "output": "Slim.phar",
     "stub": true
 }
