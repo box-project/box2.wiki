@@ -1,5 +1,6 @@
 - [[Home]]
 - Examples
   - [[Composer]]
+  - [[Slim]]
 - Notes
   - [[App, or Library?]]
